@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhavesh Maurya - Data Scientist & ML Engineer</title>
+    <meta name="description" content="Data Scientist specializing in Machine Learning, Analytics, and Business Intelligence. MS in CS at Stevens Institute of Technology.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a202c;
+            --secondary: #319795;
+            --accent: #3182ce;
+            --neutral: #4a5568;
+            --bg: #fafafa;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+        }
+        
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .skill-card {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .project-card {
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .metric-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-xl font-bold text-gray-800">
+                    Bhavesh Maurya
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="projects.html" class="nav-link text-gray-700 hover:text-blue-600">Projects</a>
+                    <a href="experience.html" class="nav-link text-gray-700 hover:text-blue-600">Experience</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-blue-600">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center">
+        <div id="particle-container" class="particle-canvas"></div>
+        <div class="hero-content w-full">
+            <div class="max-w-7xl mx-auto px-6 py-20">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-white">
+                        <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                            Hi, I'm <span class="text-blue-300" id="typed-name"></span>
+                        </h1>
+                        <p class="text-xl md:text-2xl mb-8 text-gray-200 leading-relaxed">
+                            Data Scientist & ML Engineer specializing in 
+                            <span class="text-teal-300 font-semibold">Machine Learning</span>, 
+                            <span class="text-blue-300 font-semibold">Business Intelligence</span>, and 
+                            <span class="text-purple-300 font-semibold">Analytics</span>
+                        </p>
+                        <div class="flex flex-wrap gap-4 mb-8">
+                            <span class="px-4 py-2 bg-white/20 rounded-full text-sm backdrop-blur-sm">Python</span>
+                            <span class="px-4 py-2 bg-white/20 rounded-full text-sm backdrop-blur-sm">Machine Learning</span>
+                            <span class="px-4 py-2 bg-white/20 rounded-full text-sm backdrop-blur-sm">Tableau</span>
+                            <span class="px-4 py-2 bg-white/20 rounded-full text-sm backdrop-blur-sm">SQL</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="projects.html" class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold transition-colors">
+                                View Projects
+                            </a>
+                            <a href="contact.html" class="border-2 border-white hover:bg-white hover:text-gray-800 px-8 py-3 rounded-lg font-semibold transition-colors">
+                                Get in Touch
+                            </a>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <div class="relative">
+                            <img src="resources/hero-workspace.png" alt="Professional Workspace" class="rounded-2xl shadow-2xl w-full max-w-md">
+                            <div class="absolute -top-4 -right-4 bg-teal-500 text-white px-4 py-2 rounded-lg font-semibold">
+                                Available for Work
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="scroll-reveal">
+                    <div class="metric-number" data-count="3">0</div>
+                    <p class="text-gray-600 font-medium">Major Projects</p>
+                </div>
+                <div class="scroll-reveal">
+                    <div class="metric-number" data-count="2">0</div>
+                    <p class="text-gray-600 font-medium">Years Experience</p>
+                </div>
+                <div class="scroll-reveal">
+                    <div class="metric-number" data-count="10">0</div>
+                    <p class="text-gray-600 font-medium">Technologies</p>
+                </div>
+                <div class="scroll-reveal">
+                    <div class="metric-number" data-count="40">0</div>
+                    <p class="text-gray-600 font-medium">% Time Reduced</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Visualization -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Technical Skills</h2>
+                <p class="text-xl text-gray-600">Interactive visualization of my expertise across different technologies</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <div id="skills-radar" class="w-full h-96"></div>
+                </div>
+                <div class="space-y-6">
+                    <div class="skill-card bg-white p-6 rounded-xl shadow-lg scroll-reveal">
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Programming Languages</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Python</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">SQL</span>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">VBA</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl shadow-lg scroll-reveal">
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Data Science & ML</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Scikit-learn</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">TensorFlow</span>
+                            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-sm">Keras</span>
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm">NLP</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl shadow-lg scroll-reveal">
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800">Visualization & BI</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">Tableau</span>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Power BI</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Excel</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Matplotlib</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Preview -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Projects</h2>
+                <p class="text-xl text-gray-600">Explore my data science and machine learning projects</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" onclick="window.location.href='projects.html#traffic-prediction'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img-blog.csdnimg.cn/a7e510a4319f472ce5ed2a02ccbebc53f6d6fe38.png" alt="Traffic Flow Prediction" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Traffic Flow Prediction</h3>
+                        <p class="text-gray-600 mb-4">Predicted NYC traffic volume using machine learning on 1M+ records with weather integration</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">Python</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">ML</span>
+                            <span class="px-2 py-1 bg-red-100 text-red-800 rounded text-xs">Random Forest</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" onclick="window.location.href='projects.html#recommendation-system'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.xenonstack.com/bda3ee3c92023daa1134f8e3e0df82217c80b7c2.png" alt="Recommendation System" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">One-Stop Recommendation</h3>
+                        <p class="text-gray-600 mb-4">Content-based recommendation system for Netflix, Amazon Prime Video, and Hotstar</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-purple-100 text-purple-800 rounded text-xs">NLP</span>
+                            <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded text-xs">TF-IDF</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">Streamlit</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" onclick="window.location.href='projects.html#complaint-resolution'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/blog.coupler.io/4e7b28429c1047a6fe56690cb764a364a6f11286.png" alt="Customer Complaints" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Customer Complaints Resolution</h3>
+                        <p class="text-gray-600 mb-4">ML classification system to predict disputed vs non-disputed customer cases</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-red-100 text-red-800 rounded text-xs">XGBoost</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">Classification</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">PCA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="projects.html" class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    View All Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 hero-bg">
+        <div class="max-w-4xl mx-auto px-6 text-center text-white">
+            <h2 class="text-4xl font-bold mb-6">Ready to Work Together?</h2>
+            <p class="text-xl mb-8 text-gray-200">I'm currently available for data science and machine learning opportunities</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-white text-gray-800 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition-colors">
+                    Get In Touch
+                </a>
+                <a href="resources/Bhavesh_Maurya_Resume.pdf" download class="border-2 border-white hover:bg-white hover:text-gray-800 px-8 py-3 rounded-lg font-semibold transition-colors">
+                    Download Resume
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-400">© 2025 Bhavesh Maurya. All rights reserved.</p>
+            <div class="mt-4 flex justify-center space-x-6">
+                <a href="mailto:bmaurya@stevens.edu" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                    </svg>
+                </a>
+                <a href="tel:+12014928370" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/bhaveshmaurya10/" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clip-rule="evenodd"></path>
+                    </svg>
+                </a>
+                <a href="https://github.com/BhaveshMRA" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

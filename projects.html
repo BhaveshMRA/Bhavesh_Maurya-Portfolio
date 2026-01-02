@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Bhavesh Maurya</title>
+    <meta name="description" content="Explore my data science and machine learning projects including traffic prediction, recommendation systems, and customer complaint resolution.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <!-- Custom Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a202c;
+            --secondary: #319795;
+            --accent: #3182ce;
+            --neutral: #4a5568;
+            --bg: #fafafa;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--primary);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .project-card {
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: 20px;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .tech-tag {
+            transition: all 0.2s ease;
+        }
+        
+        .tech-tag:hover {
+            transform: scale(1.05);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-xl font-bold text-gray-800">
+                    <a href="index.html">Bhavesh Maurya</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="projects.html" class="nav-link text-blue-600 font-semibold">Projects</a>
+                    <a href="experience.html" class="nav-link text-gray-700 hover:text-blue-600">Experience</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-blue-600">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-gray-900 to-teal-800 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold mb-6">My Projects</h1>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+                    Explore my data science and machine learning projects that demonstrate expertise in analytics, 
+                    automation, and business intelligence solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Filters -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="filter-btn active px-6 py-3 rounded-full border-2 border-blue-600 text-blue-600 font-semibold" data-filter="all">
+                    All Projects
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-gray-300 text-gray-700 font-semibold" data-filter="ml">
+                    Machine Learning
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-gray-300 text-gray-700 font-semibold" data-filter="analytics">
+                    Analytics
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-gray-300 text-gray-700 font-semibold" data-filter="automation">
+                    Automation
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-gray-300 text-gray-700 font-semibold" data-filter="visualization">
+                    Visualization
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                
+                <!-- Traffic Flow Prediction Project -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml analytics" data-project="traffic-prediction">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img-blog.csdnimg.cn/a7e510a4319f472ce5ed2a02ccbebc53f6d6fe38.png" alt="Traffic Flow Prediction" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Traffic Flow Prediction</h3>
+                        <p class="text-gray-600 mb-4">Predicted NYC traffic volume using classical ML on 1M+ records with weather integration and temporal feature engineering</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Python</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Random Forest</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Pandas</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Scikit-learn</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('traffic-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- One-Stop Recommendation Project -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml nlp" data-project="recommendation-system">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.xenonstack.com/bda3ee3c92023daa1134f8e3e0df82217c80b7c2.png" alt="Recommendation System" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">One-Stop Recommendation</h3>
+                        <p class="text-gray-600 mb-4">Content-based recommendation system for Netflix, Amazon Prime Video, and Hotstar with demographic analysis</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">NLP</span>
+                            <span class="tech-tag px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">TF-IDF</span>
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Streamlit</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Cosine Similarity</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('recommendation-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Customer Complaints Resolution Project -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml automation" data-project="complaint-resolution">
+                    <img src="https://kimi-web-img.moonshot.cn/img/blog.coupler.io/4e7b28429c1047a6fe56690cb764a364a6f11286.png" alt="Customer Complaints" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Customer Complaints Resolution</h3>
+                        <p class="text-gray-600 mb-4">ML classification system to predict disputed vs non-disputed customer cases using ensemble methods</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">XGBoost</span>
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Classification</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">PCA</span>
+                            <span class="tech-tag px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm">Ensemble Learning</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('complaints-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reliance Jio WFM Project -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="automation analytics" data-project="wfm-automation">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.xbasic.org/6014471ac7b1a516844714d9c9a3d2f0ab18dde2.jpg" alt="WFM Automation" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">WFM Automation System</h3>
+                        <p class="text-gray-600 mb-4">Automated 90% of manual reports and reduced reporting time by 40% through SQL-based automation</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">SQL</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">VBA</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Tableau</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Python</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('wfm-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Data Visualization Dashboard -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="visualization analytics" data-project="dashboard-project">
+                    <img src="https://kimi-web-img.moonshot.cn/img/assets.qlik.com/9df29b9e6f953a6397cb58e9b0225b6da5166331.jpg" alt="Analytics Dashboard" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Real-time Analytics Dashboard</h3>
+                        <p class="text-gray-600 mb-4">Built real-time Tableau dashboards for senior management decision-making with interactive visualizations</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm">Tableau</span>
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Power BI</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Excel</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Data Analysis</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('dashboard-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bengaluru House Price Prediction -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml analytics" data-project="bengaluru-housing">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/0245449f1af03ed504fcf50c5f3784709828e2ed.jpg" alt="Bengaluru Housing" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Bengaluru House Price Prediction</h3>
+                        <p class="text-gray-600 mb-4">Built end-to-end data preprocessing pipeline for 13,000+ real estate records with feature engineering and outlier detection</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Python</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Pandas</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Feature Engineering</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">EDA</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('bengaluru-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- California Housing Prediction -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml regression" data-project="california-housing">
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.ytimg.com/97da78202ab3f4c8692154be3d86b02ea576e534.jpg" alt="California Housing" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">California Housing Price Prediction</h3>
+                        <p class="text-gray-600 mb-4">Implemented Linear Regression from scratch using Normal Equation and SGD with feature normalization and validation</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Linear Regression</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">SGD</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">NumPy</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">From Scratch</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('california-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bike Demand Prediction -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml regression" data-project="bike-demand">
+                    <img src="https://kimi-web-img.moonshot.cn/img/pic1.zhimg.com/ef97f05641fab2c0fe81183dc0103b0cd3b91338.jpg" alt="Bike Demand" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Bike Demand Prediction</h3>
+                        <p class="text-gray-600 mb-4">Developed Ridge Regression model with Mini-Batch Gradient Descent using weather and temporal features</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Ridge Regression</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Cross-Validation</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Feature Engineering</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Mini-Batch GD</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('bike-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Heart Disease Classification -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml classification" data-project="heart-disease">
+                    <img src="https://kimi-web-img.moonshot.cn/img/codedamn-blog.s3.amazonaws.com/f72ff826f5787d369808d2659da8adacbee8df30.webp" alt="Heart Disease" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Heart Disease Classification</h3>
+                        <p class="text-gray-600 mb-4">Implemented Fisher's Linear Discriminant from scratch for heart disease classification with clinical features</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Fisher's LDA</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Classification</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">From Scratch</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Clinical Data</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('heart-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Breast Cancer Classification -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml classification" data-project="breast-cancer">
+                    <img src="https://kimi-web-img.moonshot.cn/img/f7e5m2b4.delivery.rocketcdn.me/dd449c0ab1f6b2ee813854a765ca0d53bed83047.jpg" alt="Breast Cancer" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Breast Cancer Classification</h3>
+                        <p class="text-gray-600 mb-4">Developed multiple classification models from scratch: Logistic Regression, LDA, and Gaussian Discriminant Analysis</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Logistic Regression</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">LDA</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Generative Models</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">From Scratch</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('breast-cancer-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Titanic Survival Prediction (AdaBoost) -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml ensemble" data-project="titanic-adaboost">
+                    <img src="https://kimi-web-img.moonshot.cn/img/f7e5m2b4.rocketcdn.me/c8123c0175b6faac74f0af674c11bbc4047dc5d4.jpg" alt="Titanic AdaBoost" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Titanic Survival (AdaBoost)</h3>
+                        <p class="text-gray-600 mb-4">Implemented AdaBoost from scratch using decision stumps to predict passenger survival with ensemble learning</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">AdaBoost</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Ensemble Learning</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Decision Stumps</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">From Scratch</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('titanic-adaboost-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Titanic Survival (Decision Tree) -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml classification" data-project="titanic-tree">
+                    <img src="https://kimi-web-img.moonshot.cn/img/pic.huke88.com/6e17b83200ec3183189f8f8e32a9db044071a2f7" alt="Titanic Decision Tree" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Titanic Survival (Decision Tree)</h3>
+                        <p class="text-gray-600 mb-4">Built Decision Tree classifier from scratch using Gini impurity for Titanic survival prediction</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Decision Tree</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Gini Impurity</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">From Scratch</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Recursive</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('titanic-tree-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MNIST Neural Network -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml deep-learning" data-project="mnist-nn">
+                    <img src="https://kimi-web-img.moonshot.cn/img/ppcexpo.com/d23e595074fa25595d1fc6e6c8618581db7a5e13.jpg" alt="MNIST Neural Network" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">MNIST Classification (Neural Network)</h3>
+                        <p class="text-gray-600 mb-4">Designed and trained MLP for handwritten digit classification with hyperparameter tuning and early stopping</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Neural Network</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Keras</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Hyperparameter Tuning</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Early Stopping</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('mnist-nn-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Protein Localization (k-NN) -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml classification" data-project="protein-knn">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/e8feee7c82b112aca1c149853dc0be1d7a85305c.jpg" alt="Protein k-NN" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Protein Localization (k-NN)</h3>
+                        <p class="text-gray-600 mb-4">Implemented k-Nearest Neighbors from scratch for protein cellular localization using UCI Yeast dataset</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">k-NN</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Cross-Validation</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">From Scratch</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Feature Scaling</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('protein-knn-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gaussian Mixture Model -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml clustering" data-project="gmm-clustering">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static.semrush.com/1604e5532ea87e5521121dbec97a651630caa9cd.png" alt="GMM Clustering" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">Gaussian Mixture Model Clustering</h3>
+                        <p class="text-gray-600 mb-4">Implemented GMM from scratch using Expectation-Maximization algorithm with numerical stability techniques</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">GMM</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">EM Algorithm</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Clustering</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">From Scratch</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('gmm-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CNN MNIST -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml deep-learning" data-project="cnn-mnist">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img-blog.csdnimg.cn/a7e510a4319f472ce5ed2a02ccbebc53f6d6fe38.png" alt="CNN MNIST" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">CNN for MNIST Classification</h3>
+                        <p class="text-gray-600 mb-4">Built Convolutional Neural Network from scratch for handwritten digit recognition with dropout and checkpointing</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">CNN</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">TensorFlow</span>
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Dropout</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Checkpointing</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('cnn-mnist-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ML Algorithm Research -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden scroll-reveal" data-category="ml research" data-project="ml-research">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.xenonstack.com/bda3ee3c92023daa1134f8e3e0df82217c80b7c2.png" alt="ML Research" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">ML Algorithm Research</h3>
+                        <p class="text-gray-600 mb-4">Research and implementation of various ML algorithms including ensemble methods and neural networks</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Neural Networks</span>
+                            <span class="tech-tag px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Deep Learning</span>
+                            <span class="tech-tag px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">TensorFlow</span>
+                            <span class="tech-tag px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">Keras</span>
+                        </div>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800" onclick="openModal('research-modal')">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modals -->
+    <!-- Traffic Prediction Modal -->
+    <div id="traffic-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Traffic Flow Prediction</h2>
+                    <button onclick="closeModal('traffic-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/img-blog.csdnimg.cn/a7e510a4319f472ce5ed2a02ccbebc53f6d6fe38.png" alt="Traffic Prediction" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Developed a sophisticated machine learning system to predict NYC traffic volume using over 1 million records. The project integrated weather data with traffic patterns and engineered temporal, spatial, and weather features for accurate predictions.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Reduced prediction error by ~10% using Random Forest over linear baselines</li>
+                        <li>Integrated traffic and weather data via hour-level time alignment</li>
+                        <li>Engineered 15+ temporal, spatial, and weather features</li>
+                        <li>Evaluated Linear, Ridge, SVR, and Random Forest models using MAE/RMSE</li>
+                        <li>Converted traffic predictions into travel-time estimates</li>
+                        <li>Analyzed borough-level traffic patterns and spatial demand</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">Pandas</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">Scikit-learn</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Random Forest</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">Matplotlib</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendation System Modal -->
+    <div id="recommendation-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">One-Stop Recommendation System</h2>
+                    <button onclick="closeModal('recommendation-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.xenonstack.com/bda3ee3c92023daa1134f8e3e0df82217c80b7c2.png" alt="Recommendation System" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Built a comprehensive content-based recommendation system that works across Netflix, Amazon Prime Video, and Hotstar. The system analyzes viewing preferences across demographics and provides personalized recommendations.</p>
+                    <h3 class="text-xl font-semibold">Key Features:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Analyzed live survey data across age, gender, and location demographics</li>
+                        <li>Performed text feature extraction using TF-IDF vectorization</li>
+                        <li>Computed similarity using Cosine Similarity algorithm</li>
+                        <li>Assessed recommendation quality using similarity score comparisons</li>
+                        <li>Built interactive dashboards showing genre distribution and platform preferences</li>
+                        <li>Deployed using Streamlit for real-time exploration</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">NLP</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">TF-IDF</span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Streamlit</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">Cosine Similarity</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Complaints Modal -->
+    <div id="complaints-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Customer Complaints Resolution</h2>
+                    <button onclick="closeModal('complaints-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/blog.coupler.io/4e7b28429c1047a6fe56690cb764a364a6f11286.png" alt="Customer Complaints" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Developed an ML classification system to automatically predict whether customer complaints will be disputed or non-disputed, enabling proactive resolution and improved customer satisfaction.</p>
+                    <h3 class="text-xl font-semibold">Methodology:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Performed comprehensive data cleaning and normalization</li>
+                        <li>Engineered features and created dummy variables for categorical fields</li>
+                        <li>Conducted exploratory data analysis with Seaborn and Matplotlib</li>
+                        <li>Trained and compared 7+ models: Logistic Regression, Decision Tree, Random Forest, AdaBoost, Gradient Boosting, KNN, XGBoost</li>
+                        <li>Applied standardization and PCA for dimensionality reduction</li>
+                        <li>Selected best performing model based on accuracy and F1-score</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">XGBoost</span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Classification</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">PCA</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Ensemble Learning</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">Scikit-learn</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-400">© 2025 Bhavesh Maurya. All rights reserved.</p>
+            <div class="mt-4 flex justify-center space-x-6">
+                <a href="mailto:bmaurya@stevens.edu" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                    </svg>
+                </a>
+                <a href="tel:+12014928370" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/bhaveshmaurya10/" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clip-rule="evenodd"></path>
+                    </svg>
+                </a>
+                <a href="https://github.com/BhaveshMRA" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- New Project Modals -->
+    <!-- Bengaluru Housing Modal -->
+    <div id="bengaluru-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Bengaluru House Price Prediction</h2>
+                    <button onclick="closeModal('bengaluru-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/0245449f1af03ed504fcf50c5f3784709828e2ed.jpg" alt="Bengaluru Housing" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Built an end-to-end data preprocessing and exploratory analysis pipeline on the Bengaluru housing dataset to clean raw real-estate data, engineer meaningful features, remove outliers, and prepare the dataset for accurate house price prediction models.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Cleaned and preprocessed 13,000+ real estate records by handling missing values, inconsistent units, and categorical noise</li>
+                        <li>Engineered new features including BHK extraction and price per square foot for better price analysis</li>
+                        <li>Converted non-standard area formats (ranges, text units) into numeric values using custom parsing functions</li>
+                        <li>Identified and removed outliers using statistical methods (mean ± std) and domain constraints</li>
+                        <li>Performed location-wise and BHK-wise analysis with visualizations to uncover pricing patterns</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">Pandas</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">NumPy</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Matplotlib</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">Feature Engineering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- California Housing Modal -->
+    <div id="california-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">California Housing Price Prediction</h2>
+                    <button onclick="closeModal('california-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/i.ytimg.com/97da78202ab3f4c8692154be3d86b02ea576e534.jpg" alt="California Housing" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Implemented linear regression models from scratch to predict California housing prices, comparing closed-form solutions (Normal Equation) with iterative optimization using Stochastic Gradient Descent.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Implemented Linear Regression from scratch using both Normal Equation and Stochastic Gradient Descent (SGD)</li>
+                        <li>Preprocessed features using z-score normalization and manually added a bias term for model learning</li>
+                        <li>Split data into 60% training, 20% validation, and 20% test sets using randomized indexing</li>
+                        <li>Designed an SGD optimizer with learning rate decay, tracking training and validation MSE across epochs</li>
+                        <li>Evaluated model performance using Mean Squared Error (MSE) and visualized convergence via loss curves</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">NumPy</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">Linear Regression</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">SGD</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">Matplotlib</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bike Demand Modal -->
+    <div id="bike-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Bike Demand Prediction</h2>
+                    <button onclick="closeModal('bike-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/pic1.zhimg.com/ef97f05641fab2c0fe81183dc0103b0cd3b91338.jpg" alt="Bike Demand" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Developed a Ridge Regression model from scratch to predict bike rental demand using weather and temporal features, optimized with Mini-Batch Gradient Descent and evaluated using 5-fold cross-validation.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Merged hourly and daily bike-sharing datasets and engineered weather and time-based features</li>
+                        <li>Implemented Ridge Regression from scratch using Mini-Batch Gradient Descent with L2 regularization</li>
+                        <li>Standardized numerical features and manually added a bias term to stabilize gradient-based optimization</li>
+                        <li>Evaluated model performance using 5-fold cross-validation, reporting Mean Squared Error (MSE) per fold</li>
+                        <li>Visualized model performance through Predicted vs Actual bike count plots</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">Ridge Regression</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">Cross-Validation</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Feature Engineering</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">Mini-Batch GD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Heart Disease Modal -->
+    <div id="heart-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Heart Disease Classification</h2>
+                    <button onclick="closeModal('heart-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/codedamn-blog.s3.amazonaws.com/f72ff826f5787d369808d2659da8adacbee8df30.webp" alt="Heart Disease" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Implemented Fisher's Linear Discriminant from scratch to classify heart disease presence using clinical features, handling missing data, class imbalance, and evaluating performance with standard classification metrics.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Built a binary heart disease classifier from scratch using Fisher's Linear Discriminant Analysis (LDA)</li>
+                        <li>Preprocessed the UCI Heart Disease dataset by handling missing values and converting multi-class labels</li>
+                        <li>Computed class-wise means, within-class scatter matrices, and derived optimal discriminant direction</li>
+                        <li>Determined optimal decision boundary based on projected class means for classification</li>
+                        <li>Evaluated model using Accuracy, Precision, Recall, F1-score, and visualized class separation</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">Fisher's LDA</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">Classification</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Linear Algebra</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">Clinical Data</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breast Cancer Modal -->
+    <div id="breast-cancer-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Breast Cancer Classification</h2>
+                    <button onclick="closeModal('breast-cancer-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/f7e5m2b4.delivery.rocketcdn.me/dd449c0ab1f6b2ee813854a765ca0d53bed83047.jpg" alt="Breast Cancer" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Developed multiple classification models from scratch to detect malignant breast cancer tumors, comparing discriminative and generative approaches using gradient-based optimization and statistical modeling.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Implemented Logistic Regression from scratch using both Mini-Batch Gradient Descent and SGD</li>
+                        <li>Tuned learning rates using 5-fold cross-validation to optimize classification performance</li>
+                        <li>Built Fisher's Linear Discriminant Analysis (LDA) to project high-dimensional data</li>
+                        <li>Implemented Gaussian Discriminant (Generative) Model using class-conditional distributions</li>
+                        <li>Compared discriminative vs generative models using standard classification metrics</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">Logistic Regression</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">LDA</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Generative Models</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">Cross-Validation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Titanic AdaBoost Modal -->
+    <div id="titanic-adaboost-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Titanic Survival (AdaBoost)</h2>
+                    <button onclick="closeModal('titanic-adaboost-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/f7e5m2b4.rocketcdn.me/c8123c0175b6faac74f0af674c11bbc4047dc5d4.jpg" alt="Titanic AdaBoost" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Implemented the AdaBoost algorithm from scratch using decision stumps to predict passenger survival on the Titanic dataset, analyzing ensemble behavior, overfitting, and early stopping for optimal generalization.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Preprocessed the Titanic dataset by handling missing values and encoding categorical features</li>
+                        <li>Implemented AdaBoost from scratch using decision stumps (depth-1 trees) as weak learners</li>
+                        <li>Updated sample weights iteratively to emphasize misclassified examples</li>
+                        <li>Tracked training and testing error across boosting rounds to analyze convergence</li>
+                        <li>Identified optimal ensemble size using test error trends and early stopping</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">AdaBoost</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">Ensemble Learning</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Decision Stumps</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">From Scratch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Titanic Decision Tree Modal -->
+    <div id="titanic-tree-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Titanic Survival (Decision Tree)</h2>
+                    <button onclick="closeModal('titanic-tree-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/pic.huke88.com/6e17b83200ec3183189f8f8e32a9db044071a2f7" alt="Titanic Decision Tree" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Implemented a Decision Tree classifier completely from scratch to predict Titanic passenger survival, including data preprocessing, Gini-based split selection, stopping criteria, and performance evaluation.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Preprocessed the Titanic dataset by handling missing values and encoding categorical variables</li>
+                        <li>Built a Decision Tree classifier from scratch using Gini impurity and greedy midpoint-based split selection</li>
+                        <li>Implemented recursive tree construction with stopping criteria based on maximum depth</li>
+                        <li>Trained and evaluated the model using an 80/20 stratified train-test split</li>
+                        <li>Analyzed learned splits, observing key predictive features such as Sex, Pclass, Age, and Fare</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">Decision Tree</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">Gini Impurity</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Recursive</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">From Scratch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MNIST Neural Network Modal -->
+    <div id="mnist-nn-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">MNIST Classification (Neural Network)</h2>
+                    <button onclick="closeModal('mnist-nn-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/ppcexpo.com/d23e595074fa25595d1fc6e6c8618581db7a5e13.jpg" alt="MNIST Neural Network" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Designed and trained a neural network to classify handwritten digits from the MNIST dataset, performing hyperparameter tuning on hidden layer size, monitoring overfitting, and applying early stopping to improve generalization.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Built a Multilayer Perceptron (MLP) for handwritten digit classification using TensorFlow/Keras</li>
+                        <li>Preprocessed MNIST data with normalization and one-hot encoding for multi-class classification</li>
+                        <li>Compared multiple hidden layer sizes (64, 128, 256 neurons) to analyze model capacity</li>
+                        <li>Implemented early stopping with best-weight restoration to prevent overfitting</li>
+                        <li>Tracked training, validation, and test error curves to study generalization behavior</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">Neural Network</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">Keras</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Hyperparameter Tuning</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">Early Stopping</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Protein k-NN Modal -->
+    <div id="protein-knn-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Protein Localization (k-NN)</h2>
+                    <button onclick="closeModal('protein-knn-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/e8feee7c82b112aca1c149853dc0be1d7a85305c.jpg" alt="Protein k-NN" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Implemented a k-Nearest Neighbors classifier from scratch to predict protein cellular localization using the UCI Yeast dataset, including robust data loading, feature standardization, cross-validation, and hyperparameter tuning.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Implemented k-Nearest Neighbors (k-NN) from scratch using Euclidean distance and majority voting</li>
+                        <li>Designed a robust data loader to handle mixed data formats and remove non-numeric identifier columns</li>
+                        <li>Standardized feature values to ensure fair distance computation across dimensions</li>
+                        <li>Evaluated model performance using 5-fold cross-validation, testing multiple values of k</li>
+                        <li>Selected optimal k based on mean cross-validation accuracy and analyzed results</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">k-NN</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">Cross-Validation</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Feature Scaling</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">From Scratch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GMM Clustering Modal -->
+    <div id="gmm-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">Gaussian Mixture Model Clustering</h2>
+                    <button onclick="closeModal('gmm-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/static.semrush.com/1604e5532ea87e5521121dbec97a651630caa9cd.png" alt="GMM Clustering" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Implemented a Gaussian Mixture Model from scratch using the Expectation-Maximization algorithm, estimating mixture weights, means, and covariances while ensuring numerical stability and visualizing clustering results.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Implemented Gaussian Mixture Models (GMM) from scratch using the Expectation-Maximization (EM) algorithm</li>
+                        <li>Derived and coded E-step and M-step updates for mixture weights, means, and covariance matrices</li>
+                        <li>Applied log-sum-exp stabilization and covariance regularization to prevent numerical issues</li>
+                        <li>Monitored log-likelihood convergence across iterations to verify correct EM optimization</li>
+                        <li>Visualized soft (responsibility-based) and hard cluster assignments with learned Gaussian means</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">GMM</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">EM Algorithm</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Clustering</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">From Scratch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CNN MNIST Modal -->
+    <div id="cnn-mnist-modal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold">CNN for MNIST Classification</h2>
+                    <button onclick="closeModal('cnn-mnist-modal')" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <img src="https://kimi-web-img.moonshot.cn/img/img-blog.csdnimg.cn/a7e510a4319f472ce5ed2a02ccbebc53f6d6fe38.png" alt="CNN MNIST" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="space-y-4">
+                    <p class="text-gray-600">Designed and trained a Convolutional Neural Network to classify handwritten digits from the MNIST dataset, monitoring training, validation, and test performance per epoch and applying early stopping to prevent overfitting.</p>
+                    <h3 class="text-xl font-semibold">Key Achievements:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Built a CNN architecture from scratch using convolution, pooling, and dense layers</li>
+                        <li>Preprocessed MNIST images with normalization and channel expansion for CNN compatibility</li>
+                        <li>Implemented custom callbacks to track test accuracy and loss at the end of each training epoch</li>
+                        <li>Applied Early Stopping and Model Checkpointing to mitigate overfitting</li>
+                        <li>Visualized train, validation, and test error curves to analyze generalization behavior</li>
+                    </ul>
+                    <h3 class="text-xl font-semibold">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full">CNN</span>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full">TensorFlow</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full">Dropout</span>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full">Checkpointing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
